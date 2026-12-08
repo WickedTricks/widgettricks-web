@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#13203A">
 <meta name="robots" content="noindex, nofollow">
 <title>Widget Tricks — small, well-made tools you can trust</title>
@@ -33,16 +37,6 @@
   .construction b{text-transform:uppercase;letter-spacing:.05em}
   .construction .d{font-weight:500}
 
-  /* ---- Mode switcher (the twin toggle) ---- */
-  .house{background:var(--ink);color:#aeb9ce;font-family:var(--ui);font-size:12px}
-  .house .wrap{display:flex;align-items:center;gap:14px;min-height:36px;padding-top:4px;padding-bottom:4px}
-  .house .fam{letter-spacing:.2em;text-transform:uppercase;color:#8192ad;font-size:10.5px}
-  .house .tabs{display:flex;gap:6px;margin-left:auto}
-  .house a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;padding:4px 12px;border-radius:999px;font-weight:600;letter-spacing:.04em}
-  .house a.active{background:rgba(110,144,184,.22);color:var(--paper)}
-  .house a.other{color:#cdbb86}
-  .house a.other:hover{background:rgba(220,212,90,.14)}
-  .moon,.gear{width:16px;height:16px}
 
   /* ---- Header: cream, sticky, nav upper-right (mirrors Press) ---- */
   header.site{position:sticky;top:0;z-index:20;background:rgba(250,247,240,.94);backdrop-filter:saturate(1.1) blur(6px);border-bottom:1px solid var(--rule)}
@@ -54,6 +48,13 @@
   .navlinks a{color:var(--ink);text-decoration:none;opacity:.9}
   .navlinks a:hover{opacity:1;color:var(--steel-d)}
   @media(max-width:640px){.navlinks a{display:none}}
+
+  header.site .brand{transition:opacity .25s ease}
+  header.site.mark-hidden .brand{opacity:0;visibility:hidden}
+  .navlinks .press{color:var(--gold);position:relative;padding-left:24px}
+  .navlinks .press::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:1px;height:17px;background:var(--rule)}
+  .navlinks .press:hover{color:#8a6a1f}
+
 
   /* ---- Buttons (Archivo, uppercase, 2px radius — mirrors Press) ---- */
   .btn{appearance:none;text-decoration:none;font-family:var(--ui);font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase;border-radius:2px;cursor:pointer;display:inline-block;border:1.5px solid transparent;padding:13px 22px;transition:background .12s,border-color .12s,color .12s,transform .04s}
@@ -180,22 +181,6 @@
   </symbol>
 </svg>
 
-<!-- ===== MODE SWITCHER ===== -->
-<div class="house">
-  <div class="wrap">
-    <span class="fam">Wicked Tricks</span>
-    <div class="tabs">
-      <a class="active" href="#top" aria-current="page">
-        <svg class="gear" viewBox="37.811 10.160 15.680 15.680" aria-hidden="true"><path fill="#6E90B8" d="M 43.755 15.573 L 42.962 14.558 L 42.717 13.230 L 43.846 12.699 L 44.713 13.734 L 44.713 13.734 L 45.066 12.431 L 46.314 12.439 L 46.648 13.747 L 46.648 13.747 L 47.530 12.724 L 48.652 13.272 L 48.388 14.596 L 48.388 14.596 L 49.625 14.054 L 50.400 15.032 L 49.590 16.113 L 49.590 16.113 L 50.940 16.158 L 51.216 17.376 L 50.019 18.000 L 50.019 18.000 L 51.216 18.624 L 50.940 19.842 L 49.590 19.887 L 49.590 19.887 L 50.400 20.968 L 49.625 21.946 L 48.388 21.404 L 48.388 21.404 L 48.652 22.728 L 47.530 23.276 L 46.648 22.253 L 46.648 22.253 L 46.314 23.561 L 45.066 23.569 L 44.713 22.266 L 44.713 22.266 L 43.846 23.301 L 42.717 22.770 L 42.962 21.442 L 43.755 20.427 L 44.037 20.623 L 44.340 20.787 L 44.658 20.916 L 44.990 21.008 L 45.329 21.063 L 45.673 21.080 L 46.016 21.058 L 46.354 20.999 L 46.684 20.902 L 47.001 20.768 L 47.301 20.601 L 47.581 20.400 L 47.837 20.170 L 48.065 19.913 L 48.263 19.632 L 48.429 19.331 L 48.560 19.013 L 48.655 18.682 L 48.712 18.343 L 48.731 18.000 L 48.712 17.657 L 48.655 17.318 L 48.560 16.987 L 48.429 16.669 L 48.263 16.368 L 48.065 16.087 L 47.837 15.830 L 47.581 15.600 L 47.301 15.399 L 47.001 15.232 L 46.684 15.098 L 46.354 15.001 L 46.016 14.942 L 45.673 14.920 L 45.329 14.937 L 44.990 14.992 L 44.658 15.084 L 44.340 15.213 L 44.037 15.377 Z"/></svg>
-        Widget Tricks
-      </a>
-      <a class="other" href="https://wickedtrickspress.com/">
-        <svg class="moon" viewBox="39.041 13.265 11.470 11.470" aria-hidden="true"><mask id="pmoonA"><rect x="-64" y="-64" width="192" height="192" fill="#fff"/><circle cx="43.540" cy="18.556" r="3.256" fill="#000"/></mask><circle cx="44.776" cy="19.000" r="3.700" fill="#DCD45A" mask="url(#pmoonA)"/></svg>
-        Wicked Tricks Press ↗
-      </a>
-    </div>
-  </div>
-</div>
 
 <!-- ===== HEADER ===== -->
 <header class="site">
@@ -209,6 +194,7 @@
       <a href="#articles">Articles</a>
       <a href="#about">About</a>
       <a href="mailto:widgettricks@proton.me">Connect</a>
+      <a class="press" href="https://wickedtrickspress.com/">Wicked Tricks Press ↗</a>
     </nav>
   </div>
 </header>
@@ -389,6 +375,17 @@
   if(closeBtn) closeBtn.addEventListener("click", closeLB);
   if(lb) lb.addEventListener("click", function(e){ if(e.target===lb) closeLB(); });
   document.addEventListener("keydown", function(e){ if(e.key==="Escape" && lb && !lb.hidden) closeLB(); });
+})();
+</script>
+<script>
+(function(){
+  var header=document.querySelector('header.site'), bigName=document.querySelector('.hero h1');
+  if(header&&bigName&&'IntersectionObserver' in window){
+    header.classList.add('mark-hidden');
+    new IntersectionObserver(function(entries){
+      header.classList.toggle('mark-hidden', entries[entries.length-1].isIntersecting);
+    }, {rootMargin:'-'+header.offsetHeight+'px 0px 0px 0px'}).observe(bigName);
+  }
 })();
 </script>
 </body>
