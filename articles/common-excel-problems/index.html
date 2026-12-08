@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#13203A">
+<meta name="robots" content="noindex, nofollow">
+<title>6 Common Excel Problems Quietly Breaking Your Files | Widget Tricks</title>
+<meta name="description" content="Hidden characters, numbers stored as text, errors, file bloat, slow formulas — the six problems that quietly wreck Excel files, how to spot each one, and how to fix them.">
+<link rel="canonical" href="https://widgettricks.com/articles/common-excel-problems/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Six tools I wish I had when I was a corporate sheetlord">
+<meta property="og:description" content="The six problems that quietly break Excel files — hidden characters, mixed types, errors, bloat, slow formulas — and how to catch each one before it costs you an afternoon.">
+<meta property="og:url" content="https://widgettricks.com/articles/common-excel-problems/">
+<meta property="og:image" content="https://widgettricks.com/data-doctor-cover.jpg">
+<meta property="og:site_name" content="Widget Tricks">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Six tools I wish I had when I was a corporate sheetlord">
+<meta name="twitter:description" content="The six problems that quietly break Excel files, and how to catch each one before it costs you an afternoon.">
+<meta name="twitter:image" content="https://widgettricks.com/data-doctor-cover.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Six tools I wish I had when I was a corporate sheetlord","description":"The six problems that quietly break Excel files — hidden characters, mixed types, errors, bloat, slow formulas — and how to catch each one.","image":"https://widgettricks.com/data-doctor-cover.jpg","datePublished":"2026-12-07","author":{"@type":"Person","name":"Tyler Wickstrom"},"publisher":{"@type":"Organization","name":"Widget Tricks","legalName":"Wicked Tricks LLC"},"mainEntityOfPage":"https://widgettricks.com/articles/common-excel-problems/"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=Cinzel:wght@600&family=EB+Garamond:wght@400;600;600i&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#FAF7F0;--paper2:#F1ECE0;--ink:#13203A;--ink2:#1F2A44;--soft:#4A566C;--rule:#D9D1BF;--steel:#6E90B8;--steel-d:#5880aa;--moon:#DCD45A;--gold:#B8892B;--green:#2f7d52;--display:'Cinzel',Georgia,serif;--body:'EB Garamond',Garamond,Georgia,serif;--ui:'Archivo','Helvetica Neue',Arial,sans-serif;}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink2);font-family:var(--body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--display);color:var(--ink);font-weight:600;line-height:1.14;margin:0}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;background:rgba(110,144,184,.14);padding:1px 6px;border-radius:4px;font-size:.84em}
+  .construction{background:#F2C14E;color:#3a2e0a;font-family:var(--ui);font-size:12.5px;line-height:1.45;text-align:center;padding:7px 16px;font-weight:600}
+  .construction b{text-transform:uppercase;letter-spacing:.05em}.construction .d{font-weight:500}
+  .house{background:var(--ink);color:#aeb9ce;font-family:var(--ui);font-size:12px}
+  .house .wrap{display:flex;align-items:center;gap:14px;min-height:36px;padding:4px clamp(18px,4vw,40px)}
+  .house .fam{letter-spacing:.2em;text-transform:uppercase;color:#8192ad;font-size:10.5px}
+  .house .tabs{display:flex;gap:6px;margin-left:auto}
+  .house a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;padding:4px 12px;border-radius:999px;font-weight:600;letter-spacing:.04em}
+  .house a.active{background:rgba(110,144,184,.22);color:var(--paper)}.house a.other{color:#cdbb86}
+  .moon,.gear{width:16px;height:16px}
+  header.site{position:sticky;top:0;z-index:20;background:rgba(250,247,240,.94);backdrop-filter:saturate(1.1) blur(6px);border-bottom:1px solid var(--rule)}
+  .nav{display:flex;align-items:center;min-height:62px;gap:18px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+  .brand .mk{width:30px;height:30px;border-radius:50%;overflow:hidden;flex:0 0 30px}
+  .brand .nm{font-family:var(--display);font-size:17px;color:var(--ink);letter-spacing:.02em}
+  .navlinks{display:flex;align-items:center;gap:24px;font-family:var(--display);font-size:15px;letter-spacing:.08em}
+  .navlinks a{color:var(--ink);text-decoration:none;opacity:.9}.navlinks a:hover{opacity:1;color:var(--steel-d)}
+  @media(max-width:560px){.navlinks a{display:none}}
+  .crumb{font-family:var(--ui);color:var(--soft);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 16px}
+  .crumb a{color:var(--steel-d);text-decoration:none}
+  .eyebrow{font-family:var(--ui);font-weight:600;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--steel-d);margin:0 0 12px}
+  .doc{max-width:730px;padding:42px 0 60px}
+  .doc h1{font-size:clamp(30px,4.6vw,46px);letter-spacing:.02em}
+  .byline{font-family:var(--ui);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:16px 0 0}
+  .lead{font-family:var(--body);font-style:italic;font-size:21px;line-height:1.5;color:var(--ink2);margin:20px 0 4px;padding-bottom:8px}
+  .article>p{margin:18px 0 0}
+  .article>p.open::first-letter{font-family:var(--display);font-weight:600;font-size:3.3em;line-height:.8;float:left;color:var(--steel-d);padding:8px 12px 0 0}
+  .stat{font-size:16.5px;color:var(--soft)}
+  .stat a{color:var(--steel-d);text-decoration:none;border-bottom:1px solid rgba(110,144,184,.4)}
+  .sec{border-top:1px solid var(--rule);margin-top:40px;padding-top:30px}
+  .sec h2{font-size:clamp(21px,2.9vw,27px)}
+  .sec p{margin:14px 0 0}
+  .cta{background:var(--ink);color:var(--paper);border-radius:10px;padding:28px 30px;margin:34px 0 0}
+  .cta h3{color:var(--paper);font-size:23px}
+  .cta p{font-family:var(--body);color:#cdd6e6;font-size:16.5px;margin:10px 0 0}
+  .btn{display:inline-block;font-family:var(--ui);font-weight:600;font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;padding:12px 20px;border-radius:2px;margin:18px 10px 0 0}
+  .btn.solid{background:var(--steel);color:#fff}
+  .btn.ghost{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+  footer.site{background:#0e1830;color:#aeb9ce;padding:40px 0 34px;font-family:var(--ui);font-size:13px;margin-top:20px}
+  footer .wt{font-family:var(--display);font-size:18px;color:var(--paper)}
+  footer .legal{margin-top:14px;color:#8491ac;font-size:12px}
+  footer a{color:#aeb9ce;text-decoration:none}footer a:hover{color:var(--paper)}
+</style>
+</head>
+<body>
+<div class="construction">🚧 <b>Under construction — not public yet.</b> <span class="d">Search indexing is BLOCKED via a noindex meta tag on every page + robots.txt. Before launch: remove this banner, the noindex tags, and robots.txt.</span></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wtmono" viewBox="0 0 64 64"><rect width="64" height="64" fill="#13203A"/><g transform="translate(32 32) scale(0.78) translate(-32 -33)"><path fill="#6E90B8" d="M 43.755 15.573 L 42.962 14.558 L 42.717 13.230 L 43.846 12.699 L 44.713 13.734 L 44.713 13.734 L 45.066 12.431 L 46.314 12.439 L 46.648 13.747 L 46.648 13.747 L 47.530 12.724 L 48.652 13.272 L 48.388 14.596 L 48.388 14.596 L 49.625 14.054 L 50.400 15.032 L 49.590 16.113 L 49.590 16.113 L 50.940 16.158 L 51.216 17.376 L 50.019 18.000 L 50.019 18.000 L 51.216 18.624 L 50.940 19.842 L 49.590 19.887 L 49.590 19.887 L 50.400 20.968 L 49.625 21.946 L 48.388 21.404 L 48.388 21.404 L 48.652 22.728 L 47.530 23.276 L 46.648 22.253 L 46.648 22.253 L 46.314 23.561 L 45.066 23.569 L 44.713 22.266 L 44.713 22.266 L 43.846 23.301 L 42.717 22.770 L 42.962 21.442 L 43.755 20.427 L 44.037 20.623 L 44.340 20.787 L 44.658 20.916 L 44.990 21.008 L 45.329 21.063 L 45.673 21.080 L 46.016 21.058 L 46.354 20.999 L 46.684 20.902 L 47.001 20.768 L 47.301 20.601 L 47.581 20.400 L 47.837 20.170 L 48.065 19.913 L 48.263 19.632 L 48.429 19.331 L 48.560 19.013 L 48.655 18.682 L 48.712 18.343 L 48.731 18.000 L 48.712 17.657 L 48.655 17.318 L 48.560 16.987 L 48.429 16.669 L 48.263 16.368 L 48.065 16.087 L 47.837 15.830 L 47.581 15.600 L 47.301 15.399 L 47.001 15.232 L 46.684 15.098 L 46.354 15.001 L 46.016 14.942 L 45.673 14.920 L 45.329 14.937 L 44.990 14.992 L 44.658 15.084 L 44.340 15.213 L 44.037 15.377 Z"/><path fill="#FAF7F0" transform="translate(9.453 45)" d="M22.438 -17.669V-19.22H28.61V-17.669L26.328 -17.289L21.15 0.059H18.313L14.159 -13.252L10.122 0.059H7.255L2.019 -17.494L0.234 -17.669V-19.22H9.303V-17.669L7.138 -17.435L10.151 -5.617L13.661 -17.406L11.526 -17.669V-19.22H20.302V-17.669L17.728 -17.347L21.15 -5.441L24.515 -17.347Z"/><path fill="#FAF7F0" transform="translate(36.351 45)" d="M0.585 -13.779 0.702 -19.22H17.874L17.962 -13.779H15.534L15.007 -17.581H11.789Q11.76 -15.768 11.745 -13.91Q11.731 -12.053 11.731 -10.151V-9.098Q11.731 -7.284 11.745 -5.47Q11.76 -3.657 11.789 -1.843L14.276 -1.58V0H4.271V-1.58L6.758 -1.843Q6.816 -3.627 6.816 -5.441Q6.816 -7.255 6.816 -9.069V-10.151Q6.816 -11.994 6.816 -13.852Q6.816 -15.709 6.758 -17.581H3.569L3.013 -13.779Z"/></g></symbol></svg>
+
+<div class="house"><div class="wrap">
+  <span class="fam">Wicked Tricks</span>
+  <div class="tabs">
+    <a class="active" href="../../" aria-current="page"><svg class="gear" viewBox="37.811 10.160 15.680 15.680" aria-hidden="true"><path fill="#6E90B8" d="M 43.755 15.573 L 42.962 14.558 L 42.717 13.230 L 43.846 12.699 L 44.713 13.734 L 44.713 13.734 L 45.066 12.431 L 46.314 12.439 L 46.648 13.747 L 46.648 13.747 L 47.530 12.724 L 48.652 13.272 L 48.388 14.596 L 48.388 14.596 L 49.625 14.054 L 50.400 15.032 L 49.590 16.113 L 49.590 16.113 L 50.940 16.158 L 51.216 17.376 L 50.019 18.000 L 50.019 18.000 L 51.216 18.624 L 50.940 19.842 L 49.590 19.887 L 49.590 19.887 L 50.400 20.968 L 49.625 21.946 L 48.388 21.404 L 48.388 21.404 L 48.652 22.728 L 47.530 23.276 L 46.648 22.253 L 46.648 22.253 L 46.314 23.561 L 45.066 23.569 L 44.713 22.266 L 44.713 22.266 L 43.846 23.301 L 42.717 22.770 L 42.962 21.442 L 43.755 20.427 L 44.037 20.623 L 44.340 20.787 L 44.658 20.916 L 44.990 21.008 L 45.329 21.063 L 45.673 21.080 L 46.016 21.058 L 46.354 20.999 L 46.684 20.902 L 47.001 20.768 L 47.301 20.601 L 47.581 20.400 L 47.837 20.170 L 48.065 19.913 L 48.263 19.632 L 48.429 19.331 L 48.560 19.013 L 48.655 18.682 L 48.712 18.343 L 48.731 18.000 L 48.712 17.657 L 48.655 17.318 L 48.560 16.987 L 48.429 16.669 L 48.263 16.368 L 48.065 16.087 L 47.837 15.830 L 47.581 15.600 L 47.301 15.399 L 47.001 15.232 L 46.684 15.098 L 46.354 15.001 L 46.016 14.942 L 45.673 14.920 L 45.329 14.937 L 44.990 14.992 L 44.658 15.084 L 44.340 15.213 L 44.037 15.377 Z"/></svg> Widget Tricks</a>
+    <a class="other" href="https://wickedtrickspress.com/"><svg class="moon" viewBox="39.041 13.265 11.470 11.470" aria-hidden="true"><mask id="pmoonA"><rect x="-64" y="-64" width="192" height="192" fill="#fff"/><circle cx="43.540" cy="18.556" r="3.256" fill="#000"/></mask><circle cx="44.776" cy="19.000" r="3.700" fill="#DCD45A" mask="url(#pmoonA)"/></svg> Wicked Tricks Press ↗</a>
+  </div>
+</div></div>
+
+<header class="site"><div class="wrap nav">
+  <a class="brand" href="../../" aria-label="Widget Tricks"><span class="mk"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><use href="#wtmono"/></svg></span><span class="nm">Widget Tricks</span></a>
+  <nav class="navlinks" aria-label="Primary"><a href="../../tools/">Tools</a><a href="../../tools/data-doctor/">Data Doctor</a><a href="mailto:widgettricks@proton.me">Connect</a></nav>
+</div></header>
+
+<div class="wrap">
+  <article class="doc article">
+    <p class="crumb"><a href="../../">Widget Tricks</a> · <a href="../../tools/">Tools</a> · Articles</p>
+    <p class="eyebrow">Productivity · Excel</p>
+    <h1>Six tools I wish I had when I was a corporate sheetlord</h1>
+    <p class="byline">By Tyler Wickstrom · December 2026</p>
+    <p class="lead">Eleven years at HP, fifty-three interconnected workbooks, and six gremlins that kept crawling back. Here's how to spot each one before it costs you an afternoon, or a laptop.</p>
+
+    <p class="open">There's a particular dread only Excel can produce: the workbook you've poured a week into saves just fine, then refuses to ever open again. Too big to load, too important to abandon. You sit there watching the progress bar, bargaining with it.</p>
+
+    <p>That file isn't an accident, and I'd know. I once built an ecosystem of fifty-three interconnected workbooks before I admitted that was a doomed way to live. A file like that is the end state of a dozen small problems you never saw coming: a hidden character here, a number stored as text there, a workbook quietly bloating while you did the real work. Excel lets all of it happen, because Excel lets everything happen.</p>
+
+    <p>That's the paradox. It's flexible to a fault, which is exactly why it isn't going anywhere. An engineer can wait months for access to a basic database tool while the admin down the hall builds a spreadsheet before lunch. Next to the humble .csv and .txt, it's one of the default ways a packet of data gets bundled up and sent.</p>
+
+    <p class="stat">Microsoft <a href="https://news.microsoft.com/source/1996/05/20/more-than-30-million-users-make-microsoft-excel-the-worlds-most-popular-spreadsheet-program/">counted 30 million Excel users in 1996</a>; today's estimates run from <a href="https://ms.codes/blogs/microsoft-office/how-many-people-use-microsoft-excel">750 million</a> to <a href="https://earthweb.com/excel-users/">well over a billion</a>.</p>
+
+    <p>So the real question is how you put guardrails on all that flexibility before it turns on you. Across eleven years at HP I kept meeting the same six gremlins in everyone's workbooks, mine included. Here they are, so you can catch them too.</p>
+
+    <section class="sec">
+      <h2>Gremlin #1: Hidden characters in Excel</h2>
+      <p>The trouble with a hidden character is that you pass it along without ever knowing it's there. Sometimes a formula chokes on it right away; more often it doesn't break at all; it just quietly carries the bad value forward. Three calculations downstream your text match fails, your VLOOKUP returns #N/A on two rows that are <em>obviously</em> sitting right there, and you lose the afternoon hunting a ghost.</p>
+      <p>They come from everywhere data comes from. The non-breaking space, CHAR(160), that rode in on a web paste or an export from some corporate system, and looks <em>exactly</em> like a normal space but isn't. The zero-width character you literally cannot see. A stray tab or line feed tucked at the end of a cell. And here's the cruelest part: your reflexes don't save you. TRIM() only strips the ordinary space, CHAR(32); it walks straight past the non-breaking one. CLEAN() catches some old control characters and misses the modern Unicode troublemakers entirely. So the one tool everyone reaches for leaves the actual culprit sitting in the cell.</p>
+      <p>Worse, they're intermittent. They show up in one import and not the next, so you're never braced for them. What you actually need is something that reads every cell, tells you <em>which</em> character is hiding and <em>where</em>, by name, not by vibe, and lets you strip it on your say-so, instead of silently behind your back.</p>
+    </section>
+
+    <section class="sec">
+      <h2>Gremlin #2: Numbers stored as text</h2>
+      <p>We've all stared at a calculation that should work and simply... doesn't. The date math won't compute. The SUM comes back low and you can't say why. Someone entered a value that threw off the whole workbook. The data <em>looks</em> like one thing and is secretly another.</p>
+      <p>The usual offender is the number stored as text, left-aligned while its neighbors are right-aligned, wearing that little green triangle in the corner you long ago trained yourself to ignore. Or the date stored as text, which sorting and every date function flatly refuse to touch. Often it's an import's fault: pull from a database or a CSV and every "number" can arrive as a string. And the dangerous part isn't the loud failure; it's the quiet one. SUM silently skips the text-numbers and hands you a total that's wrong but not <em>flagged</em>. That's the worst kind of wrong: the kind that looks right.</p>
+      <p>The fix sounds trivial (convert text to numbers), but there's a trap, and it's exactly why this can't be automatic. Blindly converting turns your part number <code>00042</code> into <code>42</code>; your zip codes, your SKUs, your leading zeros, gone. So the right move is to find every disguised cell, show you what it really is, and convert only the ones you approve, undoably, so a wrong call costs you one click, not a column.</p>
+    </section>
+
+    <section class="sec">
+      <h2>Gremlin #3: Excel error codes (#REF!, #N/A…)</h2>
+      <p>For as long as spreadsheets have existed, so has the dreaded error return. Your relationship with it moves through stages. First you fear it. Then you learn to count them. Then you build a column that flags whether an error exists, and eventually a workbook-level KPI that lights up if there are errors anywhere, but only in the places you thought to check. You have to <em>keep up</em> on your errors, and decide from the outset how you'll handle them, because the moment you let one get comfortable, you start letting them all slide. Finally you throw your hands up, wrap everything in IFERROR, and tuck it neatly out of sight. As long as the output is clean, who cares what happened along the way?</p>
+      <p>Then you have to make a change, or explain the workbook to someone else, or port it over to real code, and you realize you've lost sight of what those errors were actually telling you.</p>
+      <p>Because error codes are <em>useful</em>. Each one means something specific. <code>#REF!</code> is a structural wound: a column got deleted out from under a formula, and that is never okay. <code>#N/A</code> is often honest: a lookup genuinely didn't find a match, which might be exactly the information you wanted. <code>#VALUE!</code>, <code>#DIV/0!</code>, <code>#NAME?</code>, <code>#NULL!</code>, <code>#NUM!</code>: each is Excel telling you precisely what went wrong. The problem was never that errors exist; it's that Excel gives you no intuitive way to <em>track</em> them. Burying them all under a single IFERROR treats an expected <code>#N/A</code> and a catastrophic <code>#REF!</code> exactly the same.</p>
+      <p>Just because some errors are expected doesn't mean they should be hidden. What you want is a way to <strong>permit what you expect and highlight what you don't</strong>: to see every error in one place, wave off the ones that are supposed to be there, and let the rest stand out.</p>
+    </section>
+
+    <section class="sec">
+      <h2>Gremlin #4: Protected, hidden &amp; linked sheets</h2>
+      <p>Inheriting a workbook can be a gift. Years of institutional knowledge, context, and hard-won logic, handed to you in a single file. But how do you know it's safe to touch? How do you build on a foundation when you can't see whether it's sound? And what happens when you start to make it your own and discover the whole thing is riddled with secrets?</p>
+      <p>Inherited files hide things. Sheets protected with a password nobody remembers. Sheets that are <em>hidden</em>, and worse, the ones set to "very hidden," which you can't even bring back from the right-click menu, because only code knows they're there. External links pointing at a file that lived on someone's old H: drive and vanished two reorgs ago, so every open greets you with a nag about updating links you didn't know existed. Hardcoded values squatting where a formula used to be, quietly lying the next time the inputs change.</p>
+      <p>Before you build on something, you deserve to know what you're building on. What you need is a scan that maps the protections, surfaces the hidden and very-hidden sheets, and lists every external link and stray value, so the foundation's secrets are yours <em>before</em> you pour the next floor, not after it cracks.</p>
+    </section>
+
+    <section class="sec">
+      <h2>Gremlin #5: Excel files that are too large</h2>
+      <p>Maybe the sharpest annoyance in this whole complex world is this: you finally get your arms around a hard problem, you import every data source you need to <em>truly</em> understand it, you transform it into something like insight, and then you realize the workbook has grown so big and so beautiful that it can never actually be used. The same file your RAM-maxed, industrial-grade workhorse, five fans whirring, can just barely open will trigger the catastrophic collapse of your manager's 500-gram elite thinnest-pad.</p>
+      <p>And it hits you at the worst possible moment: at the <em>end</em> of the most productive day of your month, after you've been zoned in for hours and finally cinched the thing. That's the cruelty of it: by the time you notice the file is too big, you're already in the one state where you can't fix it. Changing a single column freezes and kills the workbook.</p>
+      <p>The usual culprits stay invisible until you go looking. The used range that quietly ballooned to row 1,048,576 because one stray format once brushed the bottom of the sheet, and now Ctrl+End launches you into the void. Screenshots someone pasted in at full resolution. A pivot cache hoarding a second, hidden copy of your entire dataset. Unused cell styles breeding into the thousands.</p>
+      <p>Here's the good news: all of it (ghost ranges where Excel <em>thinks</em> there's data but there isn't, bloated objects, the rest) can be measured, ranked, and watched <em>while you work</em>. Which is the whole point. File-size optimization has to happen as you go, not at the end, so your day doesn't close with you panic-ordering more RAM just to open the file one last time.</p>
+    </section>
+
+    <section class="sec">
+      <h2>Gremlin #6: Slow Excel formulas &amp; queries</h2>
+      <p>The twin sister of size is performance. The two travel together, and they fail the same way: suddenly, and too late to fix comfortably. Here it's the formulas and the queries: SUMIFS, LOOKUP, and IF-inside-IF-inside-IF, dragged down across a thousand rows and recalculating every time you so much as breathe on the sheet.</p>
+      <p>Some of the weight is self-inflicted and invisible. Volatile functions (NOW, TODAY, OFFSET, INDIRECT) that refuse to rest and recompute on every single change. Full-column references like <code>A:A</code> that politely ask Excel to consider a million rows to find your forty. An array formula quietly running a thousand-by-thousand comparison in the background. And then the Power Query that ran perfectly for months, until you added one last merge and watched your refresh time go from minutes to hours.</p>
+      <p>The only way to stay ahead of it is the same as with size: know where the load is coming from <em>as you go</em>. Find your heaviest formulas and your slowest queries while they're still cheap to fix, not on the afternoon the whole thing grinds to a halt and you're left guessing which of ten thousand cells is the anchor dragging you down.</p>
+    </section>
+
+    <section class="sec">
+      <h2>The tool I always wished I had</h2>
+      <p>I fought every one of them the hard way: reactively, after a calculation had already broken and the damage was mostly done. I got good at it. But <em>good at firefighting</em> isn't the same as having a smoke detector.</p>
+      <p>A little preventative medicine saves a lot of heartache later. That's what I built <a href="../../tools/data-doctor/">Data Doctor</a> to be: one scan for each of these six gremlins, catching them while they're still small. No external connections, nothing ever leaving your machine. So you can dive deep into the data, and when you come up for air, you can thump your chest with pride instead of clutching it from a heart attack. Because Excel isn't going anywhere, and hopefully, with Data Doctor, neither are you.</p>
+      <div class="cta">
+        <h3>Meet Data Doctor</h3>
+        <p>One scan for each of these six gremlins — finds them while they're small, fixes the safe ones on your say-so, and runs entirely on your own machine. No account, no upload, no phone-home.</p>
+        <p>
+          <a class="btn solid" href="../../tools/data-doctor/">See Data Doctor →</a>
+          <a class="btn ghost" href="../../check/">Can my Excel run it?</a>
+        </p>
+      </div>
+    </section>
+  </article>
+</div>
+
+<footer class="site"><div class="wrap">
+  <div class="wt">Widget Tricks</div>
+  <div class="legal">© 2026 Wicked Tricks LLC (d/b/a Widget Tricks) · Tools by Tyler Wickstrom · Vancouver, WA · <a href="../../">Home</a> · <a href="../../tools/data-doctor/">Data Doctor</a> · <a href="../../legal/">Legal</a> · <a href="https://wickedtrickspress.com/">Wicked Tricks Press ↗</a></div>
+</div></footer>
+</body>
+</html>

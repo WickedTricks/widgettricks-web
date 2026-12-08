@@ -293,18 +293,17 @@
     <h2 class="h2">Fix it by hand — or in one click</h2>
     <p class="lead">Plain-English guides to the everyday problems our tools solve.</p>
     <div class="arts">
-      <a class="art-card" data-link="article-1" href="#">
+      <a class="art-card" data-link="article-1" href="articles/common-excel-problems/">
         <span class="cl">Productivity · Excel</span>
-        <h3>How to find and remove hidden characters in Excel</h3>
-        <p>Why your VLOOKUP won’t match, and the invisible characters usually to blame.</p>
+        <h3>Six tools I wish I had when I was a corporate sheetlord</h3>
+        <p>The six problems that quietly break Excel files — hidden characters, mixed types, errors, bloat, slow formulas — and how to catch each one before it costs you an afternoon.</p>
       </a>
-      <a class="art-card" data-link="article-2" href="#">
-        <span class="cl">Productivity · Excel</span>
-        <h3>Numbers stored as text: why SUM is wrong, and how to fix it</h3>
-        <p>The quiet formatting problem that breaks totals, sorting and filters.</p>
-      </a>
+      <div class="art-card" style="opacity:.62">
+        <span class="cl">Coming soon</span>
+        <h3>A deep dive on each gremlin</h3>
+        <p>One focused guide per problem — how to find it, how to fix it by hand, and when to let Data Doctor do it.</p>
+      </div>
     </div>
-    <a class="alllink" data-link="articles" href="#">All articles →</a>
   </div>
 </section>
 
@@ -373,7 +372,7 @@
 <script>
 (function(){
   /* LAUNCH TODO: video = YouTube embed url; the rest are site pages still to build. */
-  var LINKS = { video:"", dd:"tools/data-doctor/", checker:"check/", install:"install/", it:"it/", legal:"legal/", license:"legal/#license", privacy:"legal/#privacy", refund:"legal/#refund", changelog:"#", articles:"#", "article-1":"#", "article-2":"#" };
+  var LINKS = { video:"", dd:"tools/data-doctor/", checker:"check/", install:"install/", it:"it/", legal:"legal/", license:"legal/#license", privacy:"legal/#privacy", refund:"legal/#refund", changelog:"#", articles:"articles/common-excel-problems/", "article-1":"articles/common-excel-problems/", "article-2":"#" };
   document.querySelectorAll("[data-link]").forEach(function(a){
     var u = LINKS[a.getAttribute("data-link")];
     if(u && u !== "#"){ a.setAttribute("href", u); }
