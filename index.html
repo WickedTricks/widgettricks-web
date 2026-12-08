@@ -71,6 +71,14 @@
   .connect-social{display:flex;gap:24px;font-family:var(--ui);font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
   .connect-social a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid transparent;padding-bottom:3px}
   .connect-social a:hover{border-bottom-color:var(--steel)}
+  .about-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,64px);align-items:center}
+  .about-text .lead{max-width:52ch}
+  .about-links{font-family:var(--body);font-size:17px;color:var(--soft);margin:18px 0 0}
+  .about-links a{color:var(--steel-d);text-decoration:none;border-bottom:1px solid var(--rule)}
+  .about-links a:hover{border-bottom-color:var(--steel)}
+  .about-photo{flex:none}
+  .about-photo img{width:240px;height:240px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 1px var(--rule),0 3px 14px rgba(19,32,58,.14)}
+  @media(max-width:620px){.about-wrap{grid-template-columns:1fr}.about-photo{justify-self:start}}
 
 
   /* ---- Buttons (Archivo, uppercase, 2px radius — mirrors Press) ---- */
@@ -310,6 +318,21 @@
   </div>
 </section>
 
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="wrap about-wrap">
+    <div class="about-text">
+      <p class="kicker">About</p>
+      <h2 class="h2">Meet the maker</h2>
+      <p class="lead">Tyler is a creator-maker of the Pacific Northwest. A mechanical engineer by training, he spent 10+ years at HP as a value engineer and sustainability analyst, building cost and carbon models of the kind that live or die in a spreadsheet. But more than that, he's a lover of tools, data, and having fun.</p>
+      <p class="about-links">Connect with Tyler on <a href="https://www.linkedin.com/in/tyler-wickstrom" target="_blank" rel="noopener">LinkedIn</a>, or see his book and game offerings at his other venture, <a href="https://wickedtrickspress.com/" target="_blank" rel="noopener">Wicked Tricks Press</a>.</p>
+    </div>
+    <div class="about-photo">
+      <img src="about-tyler.jpg" alt="Tyler Wickstrom" width="240" height="240">
+    </div>
+  </div>
+</section>
+
 <!-- ===== CONNECT ===== -->
 <section id="connect">
   <div class="wrap">
@@ -341,7 +364,7 @@
 </section>
 
 <!-- ===== FAMILY BAND ===== -->
-<section class="fam-sec" id="about">
+<section class="fam-sec" id="family">
   <div class="wrap">
     <p class="kicker">One house, two shelves</p>
     <h2 class="h2">Part of Wicked Tricks</h2>
