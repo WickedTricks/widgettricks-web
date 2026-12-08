@@ -358,7 +358,7 @@
         </div>
       </div>
     </div>
-    <div class="legal">© 2026 Wicked Tricks LLC (d/b/a Widget Tricks) · Tools by Tyler Wickstrom · Vancouver, WA</div>
+    <div class="legal">© 2026 Wicked Tricks LLC (d/b/a Widget Tricks) · Tools by Tyler Wickstrom · Vancouver, WA · <a data-link="license" href="legal/#license">License</a> · <a data-link="privacy" href="legal/#privacy">Privacy</a> · <a data-link="refund" href="legal/#refund">Refund</a></div>
   </div>
 </footer>
 
@@ -373,7 +373,7 @@
 <script>
 (function(){
   /* LAUNCH TODO: video = YouTube embed url; the rest are site pages still to build. */
-  var LINKS = { video:"", dd:"tools/data-doctor/", checker:"check/", install:"#", it:"#", changelog:"#", articles:"#", "article-1":"#", "article-2":"#" };
+  var LINKS = { video:"", dd:"tools/data-doctor/", checker:"check/", install:"install/", it:"it/", legal:"legal/", license:"legal/#license", privacy:"legal/#privacy", refund:"legal/#refund", changelog:"#", articles:"#", "article-1":"#", "article-2":"#" };
   document.querySelectorAll("[data-link]").forEach(function(a){
     var u = LINKS[a.getAttribute("data-link")];
     if(u && u !== "#"){ a.setAttribute("href", u); }

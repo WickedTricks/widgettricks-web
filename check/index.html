@@ -203,7 +203,7 @@
 <script>
 (function(){
   /* LAUNCH TODO: shop -> Payhip product URL; install -> the 60-second install guide page. */
-  var LINKS = { shop:"../tools/data-doctor/", install:"#", about:"../tools/data-doctor/" };
+  var LINKS = { shop:"../tools/data-doctor/", install:"../install/", about:"../tools/data-doctor/" };
   document.querySelectorAll("[data-link]").forEach(function(a){
     var u = LINKS[a.getAttribute("data-link")];
     if(u && u!=="#"){ a.setAttribute("href",u); }
