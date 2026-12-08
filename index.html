@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#13203A">
+<title>Widget Tricks — small, well-made tools you can trust</title>
+<meta name="description" content="Widget Tricks makes small, well-made tools for Windows and Excel — productivity tools, tools for authors, and watercooler games. Runs on your computer, sends nothing online. Part of Wicked Tricks.">
+<link rel="canonical" href="https://widgettricks.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#13203A; --navy2:#1c2d50; --ink:#1F2A44; --cream:#FAF7F0;
+    --steel:#6E90B8; --gold:#B8892B;
+    --muted:#55617a; --line:#dfd9cc; --card:#ffffff; --green:#2f7d52;
+    --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--serif);color:var(--ink);line-height:1.18;margin:0}
+  .serif{font-family:var(--serif)}
+
+  /* ---- House switcher strip (ties the two WT sites together) ---- */
+  .house{background:#0e1830;color:#aeb9ce;font-size:12.5px}
+  .house .wrap{display:flex;align-items:center;gap:14px;height:34px}
+  .house .fam{letter-spacing:.14em;text-transform:uppercase;color:#7f8ca6;font-size:11px}
+  .house .tabs{display:flex;gap:6px;margin-left:auto}
+  .house a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;padding:4px 11px;border-radius:999px;font-weight:600}
+  .house a.active{background:rgba(110,144,184,.2);color:var(--cream)}
+  .house a.other{color:#c9b682}
+  .house a.other:hover{background:rgba(184,137,43,.16)}
+  .moon{width:16px;height:16px}
+  .gear{width:16px;height:16px}
+
+  /* ---- Header ---- */
+  header.site{position:sticky;top:0;z-index:20;background:rgba(19,32,58,.96);backdrop-filter:saturate(1.2) blur(6px);border-bottom:1px solid rgba(110,144,184,.25)}
+  .nav{display:flex;align-items:center;gap:18px;height:62px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto}
+  .brand .mark{width:34px;height:34px;flex:0 0 34px}
+  .brand .wt{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:-.4px;color:var(--cream);display:block}
+  .brand .by{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);display:block;margin-top:1px}
+  .navlinks{display:flex;align-items:center;gap:20px}
+  .navlinks a{color:#cdd6e6;text-decoration:none;font-size:14px}
+  .navlinks a:hover{color:var(--cream)}
+  .btn{appearance:none;text-decoration:none;font:inherit;font-weight:600;border-radius:11px;cursor:pointer;display:inline-block;border:1.5px solid transparent;transition:background .12s,border-color .12s,transform .04s}
+  .btn:active{transform:translateY(1px)}
+  .btn.sm{font-size:14px;padding:8px 15px}
+  .btn.lg{font-size:16px;padding:14px 22px}
+  .btn.primary{background:var(--steel);color:#0e1830;border-color:var(--steel)}
+  .btn.primary:hover{background:#80a0c4}
+  .btn.cream{background:var(--cream);color:var(--navy)}
+  .btn.cream:hover{background:#fff}
+  .btn.ghostnavy{background:transparent;color:var(--cream);border-color:rgba(250,247,240,.4)}
+  .btn.ghostnavy:hover{border-color:var(--cream)}
+  .btn.ghost{background:#fff;color:var(--navy);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--steel)}
+  @media(max-width:660px){.navlinks a:not(.btn){display:none}}
+
+  /* ---- Hero ---- */
+  .hero{background:var(--navy);color:var(--cream);padding:66px 0 70px}
+  .eyebrow{color:var(--steel);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 16px}
+  .hero h1{color:var(--cream);font-size:clamp(32px,5.4vw,50px);max-width:15ch;font-weight:700}
+  .hero .lede{color:#d6ddea;font-size:clamp(16px,2.2vw,19px);max-width:54ch;margin:18px 0 26px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .trustline{display:flex;flex-wrap:wrap;gap:8px 18px;margin:28px 0 0;color:#aeb9ce;font-size:13.5px}
+  .trustline span{display:inline-flex;align-items:center;gap:7px}
+  .trustline svg{width:15px;height:15px;color:var(--steel)}
+
+  section{padding:56px 0}
+  .kicker{color:var(--steel);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
+  .h2{font-size:clamp(23px,3.4vw,32px);max-width:24ch}
+  .sub{color:var(--muted);font-size:16.5px;max-width:60ch;margin:12px 0 0}
+
+  /* ---- Category cards ---- */
+  .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+  @media(max-width:820px){.cats{grid-template-columns:1fr}}
+  .cat{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none;color:var(--ink);display:block;transition:border-color .12s,transform .08s,box-shadow .12s}
+  .cat:hover{border-color:var(--steel);transform:translateY(-2px);box-shadow:0 14px 30px rgba(19,32,58,.1)}
+  .cat .ic{width:40px;height:40px;border-radius:10px;background:rgba(110,144,184,.16);display:flex;align-items:center;justify-content:center;color:var(--steel);font-family:var(--serif);font-weight:700;font-size:20px;margin-bottom:14px}
+  .cat h3{font-size:19px;font-weight:600;margin:0 0 6px}
+  .cat p{margin:0;color:#3b4557;font-size:14px}
+  .cat .count{display:inline-block;margin-top:14px;font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--steel)}
+  .cat.soon{opacity:.72}
+  .tag-soon{position:absolute;top:16px;right:16px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);background:rgba(184,137,43,.12);border:1px solid rgba(184,137,43,.35);border-radius:999px;padding:3px 9px}
+
+  /* ---- Featured product ---- */
+  .feature{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  @media(max-width:760px){.feature{grid-template-columns:1fr}}
+  .feature .art{background:var(--navy);color:var(--cream);padding:34px;min-height:220px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+  .feature .art .mark{width:52px;height:52px}
+  .feature .art h3{color:var(--cream);font-size:26px}
+  .feature .art p{margin:0;color:#c4cde0;font-size:14.5px}
+  .feature .body{padding:30px}
+  .feature .body .pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--steel);background:rgba(110,144,184,.14);border-radius:999px;padding:4px 11px;margin-bottom:12px}
+  .feature .body h3{font-size:22px;margin:0 0 8px}
+  .feature .body p{margin:0 0 16px;color:#3b4557;font-size:15px}
+  .feature .body .price{font-family:var(--serif);font-weight:700;font-size:20px;margin-bottom:14px}
+  .feature .body .price small{font-weight:400;color:var(--muted);font-size:14px}
+
+  /* ---- Articles teaser ---- */
+  .arts{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:28px}
+  @media(max-width:640px){.arts{grid-template-columns:1fr}}
+  .art-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:var(--ink);transition:border-color .12s}
+  .art-card:hover{border-color:var(--steel)}
+  .art-card .cat-label{font-size:12px;color:var(--steel);font-weight:600;letter-spacing:.04em}
+  .art-card h3{font-size:17px;font-weight:600;margin:8px 0 6px}
+  .art-card p{margin:0;color:#3b4557;font-size:14px}
+  .muted-link{display:inline-block;margin-top:18px;color:var(--navy);font-weight:600;text-decoration:none;border-bottom:2px solid var(--steel);padding-bottom:1px}
+
+  /* ---- Video poster + lightbox ---- */
+  .poster{display:block;position:relative;width:100%;border:0;cursor:pointer}
+  .poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,32,58,.12),rgba(19,32,58,.5))}
+  .poster:hover::after{background:linear-gradient(180deg,rgba(19,32,58,.05),rgba(19,32,58,.42))}
+  .playbtn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;background:rgba(250,247,240,.96);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:1;transition:transform .1s}
+  .playbtn svg{width:22px;height:22px;margin-left:3px}
+  .poster:hover .playbtn{transform:translate(-50%,-50%) scale(1.08)}
+  .posterlabel{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:var(--cream);font-size:13px;font-weight:600;letter-spacing:.02em;text-shadow:0 1px 6px rgba(0,0,0,.55);z-index:1}
+  .lightbox{position:fixed;inset:0;background:rgba(10,16,30,.84);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .lightbox[hidden]{display:none}
+  .lb-inner{width:min(900px,100%);background:#0e1830;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);position:relative}
+  .lb-close{position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:var(--cream);font-size:16px;cursor:pointer}
+  .lb-close:hover{background:rgba(255,255,255,.26)}
+  .lb-frame{aspect-ratio:16/9;width:100%;display:flex;align-items:center;justify-content:center}
+  .lb-frame iframe{width:100%;height:100%;border:0;display:block}
+  .lb-ph{color:#aeb9ce;text-align:center;padding:34px;font-size:14px}
+  .lb-ph b{color:var(--cream);font-family:var(--serif);font-size:18px;display:block;margin-bottom:8px}
+
+  /* ---- Family band ---- */
+  .band{background:var(--navy);color:var(--cream)}
+  .band .h2{color:var(--cream)}
+  .band .sub{color:#c4cde0}
+  .houses{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+  @media(max-width:640px){.houses{grid-template-columns:1fr}}
+  .hcard{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--cream);background:rgba(255,255,255,.04);border:1px solid rgba(110,144,184,.3);border-radius:16px;padding:20px;transition:border-color .12s,background .12s}
+  .hcard:hover{border-color:var(--steel);background:rgba(255,255,255,.07)}
+  .hcard.press:hover{border-color:var(--gold)}
+  .hcard .mk{width:46px;height:46px;flex:0 0 46px}
+  .hcard .t{font-family:var(--serif);font-weight:700;font-size:18px}
+  .hcard .d{font-size:13px;color:#aeb9ce;margin-top:2px}
+  .hcard .arrow{margin-left:auto;color:var(--steel);font-size:20px}
+  .hcard.press .arrow{color:var(--gold)}
+
+  /* ---- Footer ---- */
+  footer.site{background:#0e1830;color:#aeb9ce;padding:44px 0 36px;font-size:14px}
+  footer .top{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start}
+  footer .wt{font-family:var(--serif);font-weight:700;font-size:17px;color:var(--cream)}
+  footer .tag{color:var(--steel);font-size:13px;margin-top:4px;max-width:34ch}
+  footer .cols{display:flex;gap:44px;flex-wrap:wrap}
+  footer .cols h4{color:var(--cream);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px;font-weight:600;font-family:var(--sans)}
+  footer .cols a{display:block;color:#aeb9ce;text-decoration:none;margin:7px 0}
+  footer .cols a:hover{color:var(--cream)}
+  footer .legal{border-top:1px solid rgba(110,144,184,.22);margin-top:32px;padding-top:18px;font-size:12.5px;color:#8491ac;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
+  footer .legal a{color:#8491ac}
+</style>
+</head>
+<body>
+
+<!-- Reusable Widget Tricks mark (gear-C monogram) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wtmark" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="10" fill="#13203A"/>
+  <path fill="#6E90B8" d="M 43.755 15.573 L 42.962 14.558 L 42.717 13.230 L 43.846 12.699 L 44.713 13.734 L 44.713 13.734 L 45.066 12.431 L 46.314 12.439 L 46.648 13.747 L 46.648 13.747 L 47.530 12.724 L 48.652 13.272 L 48.388 14.596 L 48.388 14.596 L 49.625 14.054 L 50.400 15.032 L 49.590 16.113 L 49.590 16.113 L 50.940 16.158 L 51.216 17.376 L 50.019 18.000 L 50.019 18.000 L 51.216 18.624 L 50.940 19.842 L 49.590 19.887 L 49.590 19.887 L 50.400 20.968 L 49.625 21.946 L 48.388 21.404 L 48.388 21.404 L 48.652 22.728 L 47.530 23.276 L 46.648 22.253 L 46.648 22.253 L 46.314 23.561 L 45.066 23.569 L 44.713 22.266 L 44.713 22.266 L 43.846 23.301 L 42.717 22.770 L 42.962 21.442 L 43.755 20.427 L 44.037 20.623 L 44.340 20.787 L 44.658 20.916 L 44.990 21.008 L 45.329 21.063 L 45.673 21.080 L 46.016 21.058 L 46.354 20.999 L 46.684 20.902 L 47.001 20.768 L 47.301 20.601 L 47.581 20.400 L 47.837 20.170 L 48.065 19.913 L 48.263 19.632 L 48.429 19.331 L 48.560 19.013 L 48.655 18.682 L 48.712 18.343 L 48.731 18.000 L 48.712 17.657 L 48.655 17.318 L 48.560 16.987 L 48.429 16.669 L 48.263 16.368 L 48.065 16.087 L 47.837 15.830 L 47.581 15.600 L 47.301 15.399 L 47.001 15.232 L 46.684 15.098 L 46.354 15.001 L 46.016 14.942 L 45.673 14.920 L 45.329 14.937 L 44.990 14.992 L 44.658 15.084 L 44.340 15.213 L 44.037 15.377 Z"/>
+  <path fill="#FAF7F0" transform="translate(9.453 45) scale(.78)" d="M22.438 -17.669V-19.22H28.61V-17.669L26.328 -17.289L21.15 0.059H18.313L14.159 -13.252L10.122 0.059H7.255L2.019 -17.494L0.234 -17.669V-19.22H9.303V-17.669L7.138 -17.435L10.151 -5.617L13.661 -17.406L11.526 -17.669V-19.22H20.302V-17.669L17.728 -17.347L21.15 -5.441L24.515 -17.347Z"/>
+  <path fill="#FAF7F0" transform="translate(36.351 45) scale(.78)" d="M0.585 -13.779 0.702 -19.22H17.874L17.962 -13.779H15.534L15.007 -17.581H11.789Q11.76 -15.768 11.745 -13.91Q11.731 -12.053 11.731 -10.151V-9.098Q11.731 -7.284 11.745 -5.47Q11.76 -3.657 11.789 -1.843L14.276 -1.58V0H4.271V-1.58L6.758 -1.843Q6.816 -3.627 6.816 -5.441Q6.816 -7.255 6.816 -9.069V-10.151Q6.816 -11.994 6.816 -13.852Q6.816 -15.709 6.758 -17.581H3.569L3.013 -13.779Z"/>
+</symbol></svg>
+
+<!-- ===== HOUSE SWITCHER (connects the two WT sites) ===== -->
+<div class="house">
+  <div class="wrap">
+    <span class="fam">Wicked Tricks</span>
+    <div class="tabs">
+      <a class="active" href="#top" aria-current="page">
+        <svg class="gear" viewBox="37.811 10.160 15.680 15.680" aria-hidden="true"><path fill="#6E90B8" d="M 43.755 15.573 L 42.962 14.558 L 42.717 13.230 L 43.846 12.699 L 44.713 13.734 L 44.713 13.734 L 45.066 12.431 L 46.314 12.439 L 46.648 13.747 L 46.648 13.747 L 47.530 12.724 L 48.652 13.272 L 48.388 14.596 L 48.388 14.596 L 49.625 14.054 L 50.400 15.032 L 49.590 16.113 L 49.590 16.113 L 50.940 16.158 L 51.216 17.376 L 50.019 18.000 L 50.019 18.000 L 51.216 18.624 L 50.940 19.842 L 49.590 19.887 L 49.590 19.887 L 50.400 20.968 L 49.625 21.946 L 48.388 21.404 L 48.388 21.404 L 48.652 22.728 L 47.530 23.276 L 46.648 22.253 L 46.648 22.253 L 46.314 23.561 L 45.066 23.569 L 44.713 22.266 L 44.713 22.266 L 43.846 23.301 L 42.717 22.770 L 42.962 21.442 L 43.755 20.427 L 44.037 20.623 L 44.340 20.787 L 44.658 20.916 L 44.990 21.008 L 45.329 21.063 L 45.673 21.080 L 46.016 21.058 L 46.354 20.999 L 46.684 20.902 L 47.001 20.768 L 47.301 20.601 L 47.581 20.400 L 47.837 20.170 L 48.065 19.913 L 48.263 19.632 L 48.429 19.331 L 48.560 19.013 L 48.655 18.682 L 48.712 18.343 L 48.731 18.000 L 48.712 17.657 L 48.655 17.318 L 48.560 16.987 L 48.429 16.669 L 48.263 16.368 L 48.065 16.087 L 47.837 15.830 L 47.581 15.600 L 47.301 15.399 L 47.001 15.232 L 46.684 15.098 L 46.354 15.001 L 46.016 14.942 L 45.673 14.920 L 45.329 14.937 L 44.990 14.992 L 44.658 15.084 L 44.340 15.213 L 44.037 15.377 Z"/></svg>
+        Widget Tricks
+      </a>
+      <a class="other" data-link="press" href="https://wickedtrickspress.com/">
+        <svg class="moon" viewBox="39.041 13.265 11.470 11.470" aria-hidden="true"><mask id="pmoonA"><rect x="-64" y="-64" width="192" height="192" fill="#fff"/><circle cx="43.540" cy="18.556" r="3.256" fill="#000"/></mask><circle cx="44.776" cy="19.000" r="3.700" fill="#DCD45A" mask="url(#pmoonA)"/></svg>
+        Wicked Tricks Press ↗
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Widget Tricks">
+      <svg class="mark" viewBox="0 0 64 64" role="img" aria-label="Widget Tricks">
+        <rect width="64" height="64" rx="10" fill="#13203A"/>
+        <path fill="#6E90B8" d="M 43.755 15.573 L 42.962 14.558 L 42.717 13.230 L 43.846 12.699 L 44.713 13.734 L 44.713 13.734 L 45.066 12.431 L 46.314 12.439 L 46.648 13.747 L 46.648 13.747 L 47.530 12.724 L 48.652 13.272 L 48.388 14.596 L 48.388 14.596 L 49.625 14.054 L 50.400 15.032 L 49.590 16.113 L 49.590 16.113 L 50.940 16.158 L 51.216 17.376 L 50.019 18.000 L 50.019 18.000 L 51.216 18.624 L 50.940 19.842 L 49.590 19.887 L 49.590 19.887 L 50.400 20.968 L 49.625 21.946 L 48.388 21.404 L 48.388 21.404 L 48.652 22.728 L 47.530 23.276 L 46.648 22.253 L 46.648 22.253 L 46.314 23.561 L 45.066 23.569 L 44.713 22.266 L 44.713 22.266 L 43.846 23.301 L 42.717 22.770 L 42.962 21.442 L 43.755 20.427 L 44.037 20.623 L 44.340 20.787 L 44.658 20.916 L 44.990 21.008 L 45.329 21.063 L 45.673 21.080 L 46.016 21.058 L 46.354 20.999 L 46.684 20.902 L 47.001 20.768 L 47.301 20.601 L 47.581 20.400 L 47.837 20.170 L 48.065 19.913 L 48.263 19.632 L 48.429 19.331 L 48.560 19.013 L 48.655 18.682 L 48.712 18.343 L 48.731 18.000 L 48.712 17.657 L 48.655 17.318 L 48.560 16.987 L 48.429 16.669 L 48.263 16.368 L 48.065 16.087 L 47.837 15.830 L 47.581 15.600 L 47.301 15.399 L 47.001 15.232 L 46.684 15.098 L 46.354 15.001 L 46.016 14.942 L 45.673 14.920 L 45.329 14.937 L 44.990 14.992 L 44.658 15.084 L 44.340 15.213 L 44.037 15.377 Z"/>
+        <path fill="#FAF7F0" transform="translate(9.453 45) scale(.78)" d="M22.438 -17.669V-19.22H28.61V-17.669L26.328 -17.289L21.15 0.059H18.313L14.159 -13.252L10.122 0.059H7.255L2.019 -17.494L0.234 -17.669V-19.22H9.303V-17.669L7.138 -17.435L10.151 -5.617L13.661 -17.406L11.526 -17.669V-19.22H20.302V-17.669L17.728 -17.347L21.15 -5.441L24.515 -17.347Z"/>
+        <path fill="#FAF7F0" transform="translate(36.351 45) scale(.78)" d="M0.585 -13.779 0.702 -19.22H17.874L17.962 -13.779H15.534L15.007 -17.581H11.789Q11.76 -15.768 11.745 -13.91Q11.731 -12.053 11.731 -10.151V-9.098Q11.731 -7.284 11.745 -5.47Q11.76 -3.657 11.789 -1.843L14.276 -1.58V0H4.271V-1.58L6.758 -1.843Q6.816 -3.627 6.816 -5.441Q6.816 -7.255 6.816 -9.069V-10.151Q6.816 -11.994 6.816 -13.852Q6.816 -15.709 6.758 -17.581H3.569L3.013 -13.779Z"/>
+      </svg>
+      <span>
+        <span class="wt">Widget Tricks</span>
+        <span class="by">by Wicked Tricks</span>
+      </span>
+    </a>
+    <nav class="navlinks" aria-label="Primary">
+      <a href="#tools">Tools</a>
+      <a href="#articles">Articles</a>
+      <a data-link="about" href="#about">About</a>
+      <a class="btn primary sm" href="#tools">Browse the tools</a>
+    </nav>
+  </div>
+</header>
+
+<a id="top"></a>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Tools for Windows &amp; Excel</p>
+    <h1>Small, well-made tools you can trust.</h1>
+    <p class="lede">Widget Tricks builds quiet, useful tools that run on your own computer and never send your data anywhere. Each one does one real job well — and, where it fits, has a little fun doing it.</p>
+    <div class="cta-row">
+      <a class="btn cream lg" href="#tools">Browse the tools</a>
+      <a class="btn ghostnavy lg" href="#featured">Meet Data Doctor →</a>
+    </div>
+    <div class="trustline">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.5 8 8 11 4.5-3 8-6 8-11V5z"/></svg>Runs on your computer</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2z"/></svg>Sends nothing online</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Buy once, keep it</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CATEGORIES ===== -->
+<section id="tools">
+  <div class="wrap">
+    <p class="kicker">Browse by category</p>
+    <h2 class="h2">Different jobs, same promise</h2>
+    <p class="sub">Each category is its own little shop. More tools and categories arrive over time — this is the start.</p>
+    <div class="cats">
+      <a class="cat" data-link="cat-productivity" href="#featured">
+        <div class="ic">⚙</div>
+        <h3>Productivity tools</h3>
+        <p>Tools that clean up the work you already do — starting with Excel.</p>
+        <span class="count">1 tool · Data Doctor</span>
+      </a>
+      <div class="cat soon">
+        <span class="tag-soon">Coming soon</span>
+        <div class="ic">✍</div>
+        <h3>Tools for authors</h3>
+        <p>Small helpers for writing, formatting and self-publishing.</p>
+        <span class="count">In the works</span>
+      </div>
+      <div class="cat soon">
+        <span class="tag-soon">Coming soon</span>
+        <div class="ic">☕</div>
+        <h3>Watercooler games</h3>
+        <p>Party-style games for large groups — icebreakers and team play for employee engagement.</p>
+        <span class="count">In the works</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURED PRODUCT ===== -->
+<section id="featured" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Featured tool</p>
+    <h2 class="h2">Data Doctor for Excel</h2>
+    <div class="feature">
+      <button class="art poster" id="ddPoster" type="button" style="background:#13203A url('data-doctor-cover.jpg') center/cover no-repeat;min-height:260px;padding:0" aria-label="Play the Data Doctor demo video">
+        <span class="playbtn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#13203A"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="posterlabel">Watch the 2-minute demo</span>
+      </button>
+      <div class="body">
+        <span class="pill">Productivity</span>
+        <h3>Find &amp; fix what’s quietly breaking your spreadsheets</h3>
+        <p>Scans any workbook for hidden characters, mixed data types, errors, security leaks, bloat and slow formulas — then fixes the safe ones on your say-so. Runs locally, sends nothing online, every change reversible.</p>
+        <div class="price">$19 <small>one-time · fully refundable</small></div>
+        <a class="btn primary" data-link="dd" href="#">See Data Doctor →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ARTICLES TEASER ===== -->
+<section id="articles" style="background:#f3efe4">
+  <div class="wrap">
+    <p class="kicker">From the articles</p>
+    <h2 class="h2">Fix it by hand — or in one click</h2>
+    <p class="sub">Plain-English guides to the everyday problems our tools solve. (This is where the SEO lives — it grows one post at a time.)</p>
+    <div class="arts">
+      <a class="art-card" data-link="article-1" href="#">
+        <span class="cat-label">Productivity · Excel</span>
+        <h3>How to find and remove hidden characters in Excel</h3>
+        <p>Why your VLOOKUP won’t match, and the invisible characters usually to blame.</p>
+      </a>
+      <a class="art-card" data-link="article-2" href="#">
+        <span class="cat-label">Productivity · Excel</span>
+        <h3>Numbers stored as text: why SUM is wrong, and how to fix it</h3>
+        <p>The quiet formatting problem that breaks totals, sorting and filters.</p>
+      </a>
+    </div>
+    <a class="muted-link" data-link="articles" href="#">All articles →</a>
+  </div>
+</section>
+
+<!-- ===== FAMILY BAND (the connection) ===== -->
+<section class="band" id="about">
+  <div class="wrap">
+    <p class="kicker">One house, two shelves</p>
+    <h2 class="h2">Part of Wicked Tricks</h2>
+    <p class="sub">Widget Tricks is the tools side of Wicked Tricks — a small Vancouver, WA maker. The books and games live next door at Wicked Tricks Press.</p>
+    <div class="houses">
+      <a class="hcard" href="#top" aria-current="page">
+        <svg class="mk" viewBox="37.811 10.160 15.680 15.680" aria-hidden="true"><path fill="#6E90B8" d="M 43.755 15.573 L 42.962 14.558 L 42.717 13.230 L 43.846 12.699 L 44.713 13.734 L 44.713 13.734 L 45.066 12.431 L 46.314 12.439 L 46.648 13.747 L 46.648 13.747 L 47.530 12.724 L 48.652 13.272 L 48.388 14.596 L 48.388 14.596 L 49.625 14.054 L 50.400 15.032 L 49.590 16.113 L 49.590 16.113 L 50.940 16.158 L 51.216 17.376 L 50.019 18.000 L 50.019 18.000 L 51.216 18.624 L 50.940 19.842 L 49.590 19.887 L 49.590 19.887 L 50.400 20.968 L 49.625 21.946 L 48.388 21.404 L 48.388 21.404 L 48.652 22.728 L 47.530 23.276 L 46.648 22.253 L 46.648 22.253 L 46.314 23.561 L 45.066 23.569 L 44.713 22.266 L 44.713 22.266 L 43.846 23.301 L 42.717 22.770 L 42.962 21.442 L 43.755 20.427 L 44.037 20.623 L 44.340 20.787 L 44.658 20.916 L 44.990 21.008 L 45.329 21.063 L 45.673 21.080 L 46.016 21.058 L 46.354 20.999 L 46.684 20.902 L 47.001 20.768 L 47.301 20.601 L 47.581 20.400 L 47.837 20.170 L 48.065 19.913 L 48.263 19.632 L 48.429 19.331 L 48.560 19.013 L 48.655 18.682 L 48.712 18.343 L 48.731 18.000 L 48.712 17.657 L 48.655 17.318 L 48.560 16.987 L 48.429 16.669 L 48.263 16.368 L 48.065 16.087 L 47.837 15.830 L 47.581 15.600 L 47.301 15.399 L 47.001 15.232 L 46.684 15.098 L 46.354 15.001 L 46.016 14.942 L 45.673 14.920 L 45.329 14.937 L 44.990 14.992 L 44.658 15.084 L 44.340 15.213 L 44.037 15.377 Z"/></svg>
+        <span><span class="t">Widget Tricks</span><span class="d">Tools for Windows &amp; Excel — you’re here</span></span>
+        <span class="arrow">•</span>
+      </a>
+      <a class="hcard press" data-link="press" href="https://wickedtrickspress.com/">
+        <svg class="mk" viewBox="39.041 13.265 11.470 11.470" aria-hidden="true"><mask id="pmoonB"><rect x="-64" y="-64" width="192" height="192" fill="#fff"/><circle cx="43.540" cy="18.556" r="3.256" fill="#000"/></mask><circle cx="44.776" cy="19.000" r="3.700" fill="#DCD45A" mask="url(#pmoonB)"/></svg>
+        <span><span class="t">Wicked Tricks Press</span><span class="d">Indie books &amp; games</span></span>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="wt">Widget Tricks</div>
+        <div class="tag">Small, well-made tools you can trust.</div>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>Tools</h4>
+          <a href="#tools">All categories</a>
+          <a data-link="dd" href="#featured">Data Doctor</a>
+          <a data-link="checker" href="#">Compatibility check</a>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <a href="mailto:widgettricks@proton.me">widgettricks@proton.me</a>
+          <a data-link="install" href="#">Install guide</a>
+          <a data-link="it" href="#">For IT / security</a>
+        </div>
+        <div>
+          <h4>Wicked Tricks</h4>
+          <a data-link="press" href="https://wickedtrickspress.com/">Wicked Tricks Press ↗</a>
+          <a data-link="about" href="#about">About</a>
+          <a data-link="changelog" href="#">What’s new</a>
+        </div>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Wicked Tricks LLC (d/b/a Widget Tricks) · Tools by Tyler Wickstrom · Vancouver, WA</span>
+      <span>
+        <a data-link="license" href="#">License</a> ·
+        <a data-link="privacy" href="#">Privacy</a> ·
+        <a data-link="refund" href="#">Refund</a> ·
+        <a href="#top">Back to top ↑</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<!-- Demo video lightbox -->
+<div class="lightbox" id="ddLightbox" role="dialog" aria-modal="true" aria-label="Data Doctor demo" hidden>
+  <div class="lb-inner">
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close">✕</button>
+    <div class="lb-frame" id="ddFrame"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* ---- LAUNCH TODO: wire these to real URLs before go-live ----
+     press is already correct (wickedtrickspress.com). The rest are site pages
+     that don't exist yet; left as "#" they fall back to in-page anchors.
+     video: paste the YouTube EMBED url, e.g. https://www.youtube.com/embed/XXXXXXXXXXX ---- */
+  var LINKS = {
+    press:"https://wickedtrickspress.com/",
+    video:"",
+    dd:"#", checker:"#", install:"#", it:"#",
+    "cat-productivity":"#", articles:"#", "article-1":"#", "article-2":"#",
+    about:"#about", changelog:"#", license:"#", privacy:"#", refund:"#"
+  };
+  document.querySelectorAll("[data-link]").forEach(function(a){
+    var u = LINKS[a.getAttribute("data-link")];
+    if(u && u !== "#"){ a.setAttribute("href", u); }
+  });
+
+  /* ---- Demo poster -> lightbox ---- */
+  var lb=document.getElementById("ddLightbox"), frame=document.getElementById("ddFrame"),
+      poster=document.getElementById("ddPoster"), closeBtn=document.getElementById("lbClose");
+  function openLB(){
+    if(LINKS.video){ frame.innerHTML='<iframe src="'+LINKS.video+'?autoplay=1&rel=0" title="Data Doctor demo" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>'; }
+    else { frame.innerHTML='<div class="lb-ph"><b>Your 2-minute demo goes here</b>Record the walkthrough, upload it to YouTube, and paste the embed link into <code>LINKS.video</code> near the bottom of this file. This placeholder shows until then.</div>'; }
+    lb.hidden=false; document.body.style.overflow="hidden";
+  }
+  function closeLB(){ lb.hidden=true; frame.innerHTML=""; document.body.style.overflow=""; }
+  if(poster) poster.addEventListener("click", openLB);
+  if(closeBtn) closeBtn.addEventListener("click", closeLB);
+  if(lb) lb.addEventListener("click", function(e){ if(e.target===lb) closeLB(); });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape" && lb && !lb.hidden) closeLB(); });
+})();
+</script>
+</body>
+</html>
