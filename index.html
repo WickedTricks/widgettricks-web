@@ -54,6 +54,23 @@
   .navlinks .press{color:var(--gold);position:relative;padding-left:24px}
   .navlinks .press::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:1px;height:17px;background:var(--rule)}
   .navlinks .press:hover{color:#8a6a1f}
+  #connect .lead{margin-bottom:26px}
+  .signup{max-width:520px;margin:0}
+  .signup-row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+  .signup-email{flex:1 1 230px;min-width:0;font-family:var(--body);font-size:17px;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:2px;padding:13px 14px}
+  .signup-email:focus{outline:none;border-color:var(--steel);box-shadow:0 0 0 3px rgba(110,144,184,.18)}
+  .signup .btn.solid{white-space:nowrap}
+  .signup-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+  .signup-fine{font-family:var(--body);font-size:14px;color:var(--soft);margin:12px 0 0}
+  .signup-fine a{color:var(--steel-d)}
+  .signup-done{font-family:var(--body);font-size:18px;color:var(--ink);margin:4px 0 0}
+  .signup-frame{display:none}
+  .connect-foot{margin-top:34px;padding-top:24px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:14px 40px;align-items:baseline;justify-content:space-between}
+  .connect-contact{margin:0;font-family:var(--body);font-size:17px;color:var(--soft)}
+  .connect-contact a{color:var(--steel-d)}
+  .connect-social{display:flex;gap:24px;font-family:var(--ui);font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .connect-social a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid transparent;padding-bottom:3px}
+  .connect-social a:hover{border-bottom-color:var(--steel)}
 
 
   /* ---- Buttons (Archivo, uppercase, 2px radius — mirrors Press) ---- */
@@ -193,7 +210,7 @@
       <a href="tools/">Tools</a>
       <a href="#articles">Articles</a>
       <a href="#about">About</a>
-      <a href="mailto:widgettricks@proton.me">Connect</a>
+      <a href="#connect">Connect</a>
       <a class="press" href="https://wickedtrickspress.com/">Wicked Tricks Press ↗</a>
     </nav>
   </div>
@@ -293,6 +310,36 @@
   </div>
 </section>
 
+<!-- ===== CONNECT ===== -->
+<section id="connect">
+  <div class="wrap">
+    <p class="kicker">Connect</p>
+    <h2 class="h2">Be first to know</h2>
+    <p class="lead">New tools and updates ship throughout the year. Join the newsletter to keep up to date.</p>
+
+    <form id="wt-signup" class="signup" action="https://assets.mailerlite.com/jsonp/2856854/forms/206328365538346338/subscribe" method="post" target="wt_ml_frame">
+      <div class="signup-row">
+        <input class="signup-email" type="email" name="fields[email]" required autocomplete="email" aria-label="Email address" placeholder="you@email.com">
+        <button class="btn solid" type="submit">Keep me posted</button>
+      </div>
+      <input class="signup-hp" type="text" name="b_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="ml-submit" value="1">
+      <input type="hidden" name="anticsrf" value="true">
+      <p class="signup-fine">No spam — just the occasional heads-up. Unsubscribe anytime; see our <a data-link="privacy" href="legal/#privacy">Privacy Policy</a>.</p>
+    </form>
+    <p class="signup-done" hidden>Thanks — check your inbox to confirm your subscription.</p>
+    <iframe class="signup-frame" name="wt_ml_frame" title="Newsletter signup" aria-hidden="true" tabindex="-1"></iframe>
+
+    <div class="connect-foot">
+      <p class="connect-contact">Questions, a bug, or a tool you wish existed? Email <a href="mailto:widgettricks@proton.me">widgettricks@proton.me</a>.</p>
+      <div class="connect-social">
+        <a class="social-link" data-link="linkedin" href="#" target="_blank" rel="noopener" hidden>LinkedIn ↗</a>
+        <a class="social-link" data-link="instagram" href="#" target="_blank" rel="noopener" hidden>Instagram ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== FAMILY BAND ===== -->
 <section class="fam-sec" id="about">
   <div class="wrap">
@@ -358,10 +405,10 @@
 <script>
 (function(){
   /* LAUNCH TODO: video = YouTube embed url; the rest are site pages still to build. */
-  var LINKS = { video:"", dd:"tools/data-doctor/", checker:"check/", install:"install/", it:"it/", legal:"legal/", license:"legal/#license", privacy:"legal/#privacy", refund:"legal/#refund", changelog:"#", articles:"articles/common-excel-problems/", "article-1":"articles/common-excel-problems/", "article-2":"#" };
+  var LINKS = { video:"", linkedin:"https://www.linkedin.com/in/tyler-wickstrom", instagram:"", dd:"tools/data-doctor/", checker:"check/", install:"install/", it:"it/", legal:"legal/", license:"legal/#license", privacy:"legal/#privacy", refund:"legal/#refund", changelog:"#", articles:"articles/common-excel-problems/", "article-1":"articles/common-excel-problems/", "article-2":"#" };
   document.querySelectorAll("[data-link]").forEach(function(a){
     var u = LINKS[a.getAttribute("data-link")];
-    if(u && u !== "#"){ a.setAttribute("href", u); }
+    if(u && u !== "#"){ a.setAttribute("href", u); a.hidden = false; }
   });
   var lb=document.getElementById("ddLightbox"), frame=document.getElementById("ddFrame"),
       poster=document.getElementById("ddPoster"), closeBtn=document.getElementById("lbClose");
@@ -386,6 +433,23 @@
       header.classList.toggle('mark-hidden', entries[entries.length-1].isIntersecting);
     }, {rootMargin:'-'+header.offsetHeight+'px 0px 0px 0px'}).observe(bigName);
   }
+})();
+</script>
+<script>
+(function(){
+  var form=document.getElementById('wt-signup');
+  if(!form) return;
+  var done=document.querySelector('.signup-done'),
+      frame=document.querySelector('.signup-frame'),
+      hp=form.querySelector('[name="b_hp"]'), sent=false;
+  form.addEventListener('submit', function(e){
+    if(hp && hp.value){ e.preventDefault(); return; }   /* honeypot tripped */
+    sent=true;
+  });
+  if(frame) frame.addEventListener('load', function(){
+    if(!sent) return;                                    /* ignore the initial blank load */
+    form.hidden=true; if(done) done.hidden=false;
+  });
 })();
 </script>
 </body>
