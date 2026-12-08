@@ -70,10 +70,18 @@
   .article>p.open::first-letter{font-family:var(--display);font-weight:600;font-size:3.3em;line-height:.8;float:left;color:var(--steel-d);padding:8px 12px 0 0}
   .stat{font-size:16.5px;color:var(--soft)}
   .stat a{color:var(--steel-d);text-decoration:none;border-bottom:1px solid rgba(110,144,184,.4)}
-  .sec{border-top:1px solid var(--rule);margin-top:40px;padding-top:30px}
+  .sec{border-top:1px solid var(--rule);margin-top:40px;padding-top:30px;scroll-margin-top:84px}
   .sec h2{font-size:clamp(21px,2.9vw,27px)}
   .sec p{margin:14px 0 0}
   .cta{background:var(--ink);color:var(--paper);border-radius:10px;padding:28px 30px;margin:34px 0 0}
+  .artwrap{display:grid;grid-template-columns:minmax(0,730px) 1fr;gap:44px;align-items:start}
+  .toc{position:sticky;top:84px;align-self:start;padding-top:52px;font-family:var(--ui)}
+  .toc-h{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--steel-d);margin:0 0 14px}
+  .toc nav{display:flex;flex-direction:column;border-left:1px solid var(--rule)}
+  .toc a{display:block;padding:7px 0 7px 16px;margin-left:-1px;border-left:2px solid transparent;color:var(--soft);text-decoration:none;font-size:13.5px;line-height:1.35;transition:color .12s,border-color .12s}
+  .toc a:hover{color:var(--ink)}
+  .toc a.active{color:var(--ink);border-left-color:var(--steel);font-weight:600}
+  @media(max-width:980px){.artwrap{display:block}.toc{display:none}}
   .cta h3{color:var(--paper);font-size:23px}
   .cta p{font-family:var(--body);color:#cdd6e6;font-size:16.5px;margin:10px 0 0}
   .btn{display:inline-block;font-family:var(--ui);font-weight:600;font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;padding:12px 20px;border-radius:2px;margin:18px 10px 0 0}
@@ -95,7 +103,7 @@
   <nav class="navlinks" aria-label="Primary"><a href="../../tools/">Tools</a><a href="../../tools/data-doctor/">Data Doctor</a><a href="mailto:widgettricks@proton.me">Connect</a><a class="press" href="https://wickedtrickspress.com/">Wicked Tricks Press ↗</a></nav>
 </div></header>
 
-<div class="wrap">
+<div class="wrap artwrap">
   <article class="doc article">
     <p class="crumb"><a href="../../">Widget Tricks</a> · <a href="../../tools/">Tools</a> · Articles</p>
     <p class="eyebrow">Productivity · Excel</p>
@@ -113,21 +121,21 @@
 
     <p>So the real question is how you put guardrails on all that flexibility before it turns on you. Across eleven years at HP I kept meeting the same six gremlins in everyone's workbooks, mine included. Here they are, so you can catch them too.</p>
 
-    <section class="sec">
+    <section class="sec" id="g1">
       <h2>Gremlin #1: Hidden characters in Excel</h2>
       <p>The trouble with a hidden character is that you pass it along without ever knowing it's there. Sometimes a formula chokes on it right away; more often it doesn't break at all; it just quietly carries the bad value forward. Three calculations downstream your text match fails, your VLOOKUP returns #N/A on two rows that are <em>obviously</em> sitting right there, and you lose the afternoon hunting a ghost.</p>
       <p>They come from everywhere data comes from. The non-breaking space, CHAR(160), that rode in on a web paste or an export from some corporate system, and looks <em>exactly</em> like a normal space but isn't. The zero-width character you literally cannot see. A stray tab or line feed tucked at the end of a cell. And here's the cruelest part: your reflexes don't save you. TRIM() only strips the ordinary space, CHAR(32); it walks straight past the non-breaking one. CLEAN() catches some old control characters and misses the modern Unicode troublemakers entirely. So the one tool everyone reaches for leaves the actual culprit sitting in the cell.</p>
       <p>Worse, they're intermittent. They show up in one import and not the next, so you're never braced for them. What you actually need is something that reads every cell, tells you <em>which</em> character is hiding and <em>where</em>, by name, not by vibe, and lets you strip it on your say-so, instead of silently behind your back.</p>
     </section>
 
-    <section class="sec">
+    <section class="sec" id="g2">
       <h2>Gremlin #2: Numbers stored as text</h2>
       <p>We've all stared at a calculation that should work and simply... doesn't. The date math won't compute. The SUM comes back low and you can't say why. Someone entered a value that threw off the whole workbook. The data <em>looks</em> like one thing and is secretly another.</p>
       <p>The usual offender is the number stored as text, left-aligned while its neighbors are right-aligned, wearing that little green triangle in the corner you long ago trained yourself to ignore. Or the date stored as text, which sorting and every date function flatly refuse to touch. Often it's an import's fault: pull from a database or a CSV and every "number" can arrive as a string. And the dangerous part isn't the loud failure; it's the quiet one. SUM silently skips the text-numbers and hands you a total that's wrong but not <em>flagged</em>. That's the worst kind of wrong: the kind that looks right.</p>
       <p>The fix sounds trivial (convert text to numbers), but there's a trap, and it's exactly why this can't be automatic. Blindly converting turns your part number <code>00042</code> into <code>42</code>; your zip codes, your SKUs, your leading zeros, gone. So the right move is to find every disguised cell, show you what it really is, and convert only the ones you approve, undoably, so a wrong call costs you one click, not a column.</p>
     </section>
 
-    <section class="sec">
+    <section class="sec" id="g3">
       <h2>Gremlin #3: Excel error codes (#REF!, #N/A…)</h2>
       <p>For as long as spreadsheets have existed, so has the dreaded error return. Your relationship with it moves through stages. First you fear it. Then you learn to count them. Then you build a column that flags whether an error exists, and eventually a workbook-level KPI that lights up if there are errors anywhere, but only in the places you thought to check. You have to <em>keep up</em> on your errors, and decide from the outset how you'll handle them, because the moment you let one get comfortable, you start letting them all slide. Finally you throw your hands up, wrap everything in IFERROR, and tuck it neatly out of sight. As long as the output is clean, who cares what happened along the way?</p>
       <p>Then you have to make a change, or explain the workbook to someone else, or port it over to real code, and you realize you've lost sight of what those errors were actually telling you.</p>
@@ -135,14 +143,14 @@
       <p>Just because some errors are expected doesn't mean they should be hidden. What you want is a way to <strong>permit what you expect and highlight what you don't</strong>: to see every error in one place, wave off the ones that are supposed to be there, and let the rest stand out.</p>
     </section>
 
-    <section class="sec">
+    <section class="sec" id="g4">
       <h2>Gremlin #4: Protected, hidden &amp; linked sheets</h2>
       <p>Inheriting a workbook can be a gift. Years of institutional knowledge, context, and hard-won logic, handed to you in a single file. But how do you know it's safe to touch? How do you build on a foundation when you can't see whether it's sound? And what happens when you start to make it your own and discover the whole thing is riddled with secrets?</p>
       <p>Inherited files hide things. Sheets protected with a password nobody remembers. Sheets that are <em>hidden</em>, and worse, the ones set to "very hidden," which you can't even bring back from the right-click menu, because only code knows they're there. External links pointing at a file that lived on someone's old H: drive and vanished two reorgs ago, so every open greets you with a nag about updating links you didn't know existed. Hardcoded values squatting where a formula used to be, quietly lying the next time the inputs change.</p>
       <p>Before you build on something, you deserve to know what you're building on. What you need is a scan that maps the protections, surfaces the hidden and very-hidden sheets, and lists every external link and stray value, so the foundation's secrets are yours <em>before</em> you pour the next floor, not after it cracks.</p>
     </section>
 
-    <section class="sec">
+    <section class="sec" id="g5">
       <h2>Gremlin #5: Excel files that are too large</h2>
       <p>Maybe the sharpest annoyance in this whole complex world is this: you finally get your arms around a hard problem, you import every data source you need to <em>truly</em> understand it, you transform it into something like insight, and then you realize the workbook has grown so big and so beautiful that it can never actually be used. The same file your RAM-maxed, industrial-grade workhorse, five fans whirring, can just barely open will trigger the catastrophic collapse of your manager's 500-gram elite thinnest-pad.</p>
       <p>And it hits you at the worst possible moment: at the <em>end</em> of the most productive day of your month, after you've been zoned in for hours and finally cinched the thing. That's the cruelty of it: by the time you notice the file is too big, you're already in the one state where you can't fix it. Changing a single column freezes and kills the workbook.</p>
@@ -150,14 +158,14 @@
       <p>Here's the good news: all of it (ghost ranges where Excel <em>thinks</em> there's data but there isn't, bloated objects, the rest) can be measured, ranked, and watched <em>while you work</em>. Which is the whole point. File-size optimization has to happen as you go, not at the end, so your day doesn't close with you panic-ordering more RAM just to open the file one last time.</p>
     </section>
 
-    <section class="sec">
+    <section class="sec" id="g6">
       <h2>Gremlin #6: Slow Excel formulas &amp; queries</h2>
       <p>The twin sister of size is performance. The two travel together, and they fail the same way: suddenly, and too late to fix comfortably. Here it's the formulas and the queries: SUMIFS, LOOKUP, and IF-inside-IF-inside-IF, dragged down across a thousand rows and recalculating every time you so much as breathe on the sheet.</p>
       <p>Some of the weight is self-inflicted and invisible. Volatile functions (NOW, TODAY, OFFSET, INDIRECT) that refuse to rest and recompute on every single change. Full-column references like <code>A:A</code> that politely ask Excel to consider a million rows to find your forty. An array formula quietly running a thousand-by-thousand comparison in the background. And then the Power Query that ran perfectly for months, until you added one last merge and watched your refresh time go from minutes to hours.</p>
       <p>The only way to stay ahead of it is the same as with size: know where the load is coming from <em>as you go</em>. Find your heaviest formulas and your slowest queries while they're still cheap to fix, not on the afternoon the whole thing grinds to a halt and you're left guessing which of ten thousand cells is the anchor dragging you down.</p>
     </section>
 
-    <section class="sec">
+    <section class="sec" id="close">
       <h2>The tool I always wished I had</h2>
       <p>I fought every one of them the hard way: reactively, after a calculation had already broken and the damage was mostly done. I got good at it. But <em>good at firefighting</em> isn't the same as having a smoke detector.</p>
       <p>A little preventative medicine saves a lot of heartache later. That's what I built <a href="../../tools/data-doctor/">Data Doctor</a> to be: one scan for each of these six gremlins, catching them while they're still small. No external connections, nothing ever leaving your machine. So you can dive deep into the data, and when you come up for air, you can thump your chest with pride instead of clutching it from a heart attack. Because Excel isn't going anywhere, and hopefully, with Data Doctor, neither are you.</p>
@@ -171,11 +179,40 @@
       </div>
     </section>
   </article>
+  <aside class="toc" aria-label="On this page">
+    <p class="toc-h">The six gremlins</p>
+    <nav>
+      <a href="#g1">Hidden characters</a>
+      <a href="#g2">Numbers stored as text</a>
+      <a href="#g3">Error codes</a>
+      <a href="#g4">Protected &amp; hidden sheets</a>
+      <a href="#g5">Oversized files</a>
+      <a href="#g6">Slow formulas &amp; queries</a>
+      <a href="#close">The tool I wished I had</a>
+    </nav>
+  </aside>
 </div>
 
 <footer class="site"><div class="wrap">
   <div class="wt">Widget Tricks</div>
   <div class="legal">© 2026 Wicked Tricks LLC (d/b/a Widget Tricks) · Tools by Tyler Wickstrom · Vancouver, WA · <a href="../../">Home</a> · <a href="../../tools/data-doctor/">Data Doctor</a> · <a href="../../legal/">Legal</a> · <a href="https://wickedtrickspress.com/">Wicked Tricks Press ↗</a></div>
 </div></footer>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  var secs=[].slice.call(document.querySelectorAll('.sec[id]'));
+  if(!links.length||!secs.length||!('IntersectionObserver' in window))return;
+  var map={}; links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(a){a.classList.remove('active');});
+        if(map[e.target.id])map[e.target.id].classList.add('active');
+      }
+    });
+  },{rootMargin:'-84px 0px -62% 0px'});
+  secs.forEach(function(s){obs.observe(s);});
+})();
+</script>
 </body>
 </html>
