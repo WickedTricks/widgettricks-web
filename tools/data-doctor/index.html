@@ -224,7 +224,7 @@
     <h1>Data Doctor</h1>
     <p class="tagline">Find &amp; fix what’s quietly breaking your spreadsheets.</p>
     <div class="cta-row">
-      <a class="btn solid" data-link="shop" href="#pricing">Get Data Doctor — $19</a>
+      <a class="btn solid" href="#pricing">Get Data Doctor — $19</a>
       <a class="btn ghost" href="#requirements">Will it run on my Excel?</a>
     </div>
     <div class="trustline">
@@ -399,8 +399,8 @@
 
 <script>
 (function(){
-  /* LAUNCH TODO: video = YouTube embed url; shop = Payhip URL; the rest are site pages still to build. */
-  var LINKS = { video:"", shop:"#", checker:"../../check/", install:"../../install/", it:"../../it/", legal:"../../legal/", license:"../../legal/#license", privacy:"../../legal/#privacy", refund:"../../legal/#refund", changelog:"#" };
+  /* LAUNCH TODO: video = YouTube embed url; the rest are site pages still to build. (shop = Payhip URL wired 2026-12-10; product is Invisible until launch, so the link 404s publicly until it's set Visible.) */
+  var LINKS = { video:"", shop:"https://payhip.com/b/WnzIR", checker:"../../check/", install:"../../install/", it:"../../it/", legal:"../../legal/", license:"../../legal/#license", privacy:"../../legal/#privacy", refund:"../../legal/#refund", changelog:"#" };
   document.querySelectorAll("[data-link]").forEach(function(a){
     var u = LINKS[a.getAttribute("data-link")];
     if(u && u !== "#"){ a.setAttribute("href", u); }
